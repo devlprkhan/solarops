@@ -156,11 +156,17 @@ uv run pytest
 
 The project uses **PVDAQ System 2107** from the 2023 Solar Data Prize. The data is **not included** in this repository. Download the raw CSV files from the PVDAQ dataset and place them in `data/raw/pvdaq/2023-solar-data-prize/system-2107/` as shown above. All data directories and tabular files are git-ignored.
 
+## Completed milestones
+
+- ML pipeline and v3 LightGBM model.
+- FastAPI prediction backend.
+- Streamlit dashboard with API integration.
+- Backend and ML integration tests.
+- Collaborator workflow and pull request template.
+
 ## Roadmap / TODO
 
 - Testing and pre-commit hooks are intentionally deferred until the pipeline and model surface stabilise.
-- Completed: FastAPI prediction endpoint, dashboard API integration, and backend tests.
-- Project status: MVP complete (ML pipeline, FastAPI backend, Streamlit dashboard, and integration tests).
 - Future work: hyperparameter tuning, better handling of missing irradiance, CI, and deployment.
 
 ## License
