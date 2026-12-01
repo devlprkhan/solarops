@@ -14,7 +14,7 @@ Solar power output depends on irradiance, temperature, wind, and system conditio
 | 2 | ML development | ✅ Complete — v3 LightGBM |
 | 3 | Prediction + performance analysis | ✅ Complete — saved model + trust labels |
 | 4 | Production-ready ML system | ✅ Complete — FastAPI backend + tests |
-| 5 | Application + user experience | 🚧 In progress — Streamlit MVP + API integration |
+| 5 | Application + user experience | ✅ Complete — Streamlit MVP + FastAPI integration |
 
 ## Results
 
@@ -156,11 +156,18 @@ uv run pytest
 
 The project uses **PVDAQ System 2107** from the 2023 Solar Data Prize. The data is **not included** in this repository. Download the raw CSV files from the PVDAQ dataset and place them in `data/raw/pvdaq/2023-solar-data-prize/system-2107/` as shown above. All data directories and tabular files are git-ignored.
 
+## Completed milestones
+
+- ML pipeline and v3 LightGBM model.
+- FastAPI prediction backend.
+- Streamlit dashboard with API integration.
+- Backend and ML integration tests.
+- Collaborator workflow and pull request template.
+
 ## Roadmap / TODO
 
 - Testing and pre-commit hooks are intentionally deferred until the pipeline and model surface stabilise.
-- Completed: FastAPI prediction endpoint, dashboard API integration, and backend tests.
-- Next: hyperparameter tuning, better handling of missing irradiance, CI, and deployment.
+- Future work: hyperparameter tuning, better handling of missing irradiance, CI, and deployment.
 
 ## License
 
