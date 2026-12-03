@@ -2,6 +2,8 @@
 
 Solar performance intelligence — predict expected AC power from weather + irradiance and flag underperformance.
 
+![SolarOps — solar performance intelligence](docs/images/solarops-cover.webp)
+
 ## Why
 
 Solar power output depends on irradiance, temperature, wind, and system condition, so raw production numbers alone cannot tell you whether a system is performing as expected. SolarOps learns the relationship between operating conditions and AC power, then compares expected versus actual output to surface meaningful deviations.
