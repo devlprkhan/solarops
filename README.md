@@ -1,8 +1,8 @@
+![SolarOps — solar performance intelligence](docs/images/solarops-cover.webp)
+
 # SolarOps
 
 Solar performance intelligence — predict expected AC power from weather + irradiance and flag underperformance.
-
-![SolarOps — solar performance intelligence](docs/images/solarops-cover.webp)
 
 ## Why
 
