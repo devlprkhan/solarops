@@ -7,7 +7,7 @@ from solarops.dashboard import predict_one
 from solarops.predict import load_model, predict
 from solarops_api.main import app
 
-MODEL_PATH = "models/v3.pkl"
+MODEL_PATH = "models/v5.pkl"
 VALID_PAYLOAD = {
     "poa_irradiance": 700.0,
     "ambient_temperature": 25.0,
@@ -21,7 +21,7 @@ VALID_PAYLOAD = {
 def test_model_loads():
     model, metadata = load_model(MODEL_PATH)
     assert model is not None
-    assert metadata["version"] == "v3"
+    assert metadata["version"] == "v5"
     assert len(metadata["features"]) == 6
 
 

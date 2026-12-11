@@ -35,6 +35,9 @@ data/external/
 *.pkl
 *.joblib
 
+# Ship the production model artifact so a fresh clone can run the app and tests
+!models/v5.pkl
+
 # Experiment tracking
 mlruns/
 

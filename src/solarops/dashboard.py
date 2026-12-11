@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import pandas as pd
 
+from solarops.artifacts import METADATA_PATH, MODEL_PATH
 from solarops.pipeline import (
     load_raw, align_15m, split_time, impute_features,
     add_time_features, IRRADIANCE_COL,
@@ -12,7 +13,6 @@ from solarops.predict import load_model, predict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = PROJECT_ROOT / "data/raw/pvdaq/2023-solar-data-prize/system-2107"
-MODELS_DIR = PROJECT_ROOT / "models"
 TIME_FEATURES = ["hour", "month", "dayofyear"]
 
 
@@ -25,7 +25,7 @@ def _trust(poa_missing, hour, residual):
 
 
 def load_test_predictions(split_date="2022-07-01"):
-    model, meta = load_model(MODELS_DIR / "v3.pkl")
+    model, meta = load_model(MODEL_PATH)
     raw = load_raw(DATA_DIR)
     df = align_15m(raw)
     train, test = split_time(df, split_date)
@@ -55,7 +55,7 @@ def load_test_predictions(split_date="2022-07-01"):
 
 
 def get_model_card():
-    return json.loads((MODELS_DIR / "v3_metadata.json").read_text())
+    return json.loads(METADATA_PATH.read_text())
 
 
 def get_anomalies(df, n=20):
@@ -68,7 +68,7 @@ def get_anomalies(df, n=20):
 
 def predict_one(poa, temp, wind, hour, month, dayofyear):
     """Predict one row. Returns (prediction_kW, metadata)."""
-    model, meta = load_model(MODELS_DIR / "v3.pkl")
+    model, meta = load_model(MODEL_PATH)
     row = pd.DataFrame([{
         "poa_irradiance_o_149574":       poa,
         "ambient_temperature_o_149575":  temp,

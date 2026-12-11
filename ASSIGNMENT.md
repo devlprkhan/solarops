@@ -2,7 +2,7 @@
 
 ## What you're building
 
-A Streamlit web app that uses our trained model (`models/v3.pkl`) to show
+A Streamlit web app that uses our trained model (`models/v5.pkl`) to show
 solar performance intelligence: expected vs actual power, trust labels, and
 anomalies worth investigating.
 
@@ -48,13 +48,13 @@ Read these files (in order):
 1. `src/solarops/pipeline.py` — how data is loaded and aligned
 2. `src/solarops/predict.py` — how to load the model and make predictions
 3. `src/solarops/dashboard.py` — one-call bridge (`load_test_predictions`, `get_model_card`, `get_anomalies`, `predict_one`)
-4. `models/v3_metadata.json` — model version, features, metrics
+4. `models/v5_metadata.json` — model version, features, metrics
 5. `notebooks/07_save_model.ipynb` — working example of loading + predicting
 6. `notebooks/06_reliability_and_anomalies.ipynb` — how trust labels are computed
 
 **Key facts:**
 
-- Model: LightGBM v3, MAE = 25.69 kW, R² = 0.952
+- Model: LightGBM v5, MAE = 25.03 kW, R² = 0.955
 - Features required: `poa_irradiance_o_149574`, `ambient_temperature_o_149575`,
   `wind_speed_o_149576`, `hour`, `month`, `dayofyear`
 - `predict()` **refuses rows with missing POA** — this is correct behavior.
@@ -109,7 +109,7 @@ uv run streamlit run student-app/streamlit_app.py
 | 2   | **Actual vs Predicted line chart** | Two lines: actual AC power, predicted AC power. Same axis. Filter to daylight (`poa > 50`) so the chart isn't dominated by night zeros. |
 | 3   | **Trust badge counts**             | Show counts for `ok / anomaly / unreliable_input`. Reuse the logic from `notebooks/06`.                                                 |
 | 4   | **Top-N anomalies table**          | 10–20 rows sorted by residual (actual − predicted). Most negative first = worst underperformance.                                       |
-| 5   | **Model card**                     | Read `models/v3_metadata.json` → show version, MAE, R², trained_at.                                                                     |
+| 5   | **Model card**                     | Read `models/v5_metadata.json` → show version, MAE, R², trained_at.                                                                     |
 
 The **starter already has** panels 1, 3, 5 working. Your job: fill in **panels 2 and 4**.
 
@@ -128,7 +128,7 @@ Pick one. Do it well. Don't do all four.
 
 | ✅ Do                                                   | ❌ Don't                                                               |
 | ------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Use `pipeline.py`, `predict.py`, `dashboard.py` as-is   | Modify `pipeline.py`, `predict.py`, `dashboard.py`, or `models/v3.pkl` |
+| Use `pipeline.py`, `predict.py`, `dashboard.py` as-is   | Modify `pipeline.py`, `predict.py`, `dashboard.py`, or `models/v5.pkl` |
 | Put your code in `student-app/`                         | Retrain the model                                                      |
 | Write `student-app/NOTES.md` (what you copied vs wrote) | `try/except: pass` around `predict()`                                  |
 | Handle missing POA with a badge                         | Submit without NOTES.md                                                |
@@ -172,7 +172,7 @@ Don't try it.
 | --- | -------------------------------------------------------- | ------ |
 | 1   | App launches without errors on reviewer's machine        | 15     |
 | 2   | All 5 required panels render correctly                   | 25     |
-| 3   | Actual vs Predicted uses real v3 predictions (not dummy) | 15     |
+| 3   | Actual vs Predicted uses real v5 predictions (not dummy) | 15     |
 | 4   | Trust labels correct (unreliable_input on missing POA)   | 15     |
 | 5   | Extension works as described                             | 20     |
 | 6   | `NOTES.md` present + no edits to shared files            | 10     |
@@ -181,7 +181,7 @@ Don't try it.
 
 **Auto-fail:**
 
-- Modified `pipeline.py`, `predict.py`, `dashboard.py`, or `v3.pkl`
+- Modified `pipeline.py`, `predict.py`, `dashboard.py`, or `v5.pkl`
 - Modified anything in `app/`
 - `predict()` wrapped in bare `try/except`
 - App doesn't launch on reviewer's machine
@@ -196,7 +196,7 @@ Don't try it.
 2. **`predict()` raises `ValueError: missing POA`** — correct. Show a badge, don't crash. See `notebooks/07` Cell 11.
 3. **Chart is a flat line** — first test rows are night (0.42 kW). Filter to `poa > 50`.
 4. **`pd.concat(axis=1)` doubles rows** — always `assert len(X) == len(y)` before model calls. See `notebooks/06` Cell 7.
-5. **Streamlit doesn't reload model changes** — restart the server if `v3.pkl` changes.
+5. **Streamlit doesn't reload model changes** — restart the server if `v5.pkl` changes.
 
 ---
 

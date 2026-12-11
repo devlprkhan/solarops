@@ -8,6 +8,6 @@ def test_model_info():
         response = client.get("/model/info")
         assert response.status_code == 200
         data = response.json()
-        assert data["version"] == "v3"
+        assert data["version"] == "v5"
         assert "poa_irradiance_o_149574" in data["features"]
         assert data["metrics"]["MAE"] > 0

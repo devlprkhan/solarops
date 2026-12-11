@@ -13,7 +13,7 @@ Solar power output depends on irradiance, temperature, wind, and system conditio
 | Stage | Focus | Status |
 | --- | --- | --- |
 | 1 | Data understanding + baseline | ✅ Complete |
-| 2 | ML development | ✅ Complete — v3 LightGBM |
+| 2 | ML development | ✅ Complete — v5 LightGBM |
 | 3 | Prediction + performance analysis | ✅ Complete — saved model + trust labels |
 | 4 | Production-ready ML system | ✅ Complete — FastAPI backend + tests |
 | 5 | Application + user experience | ✅ Complete — Streamlit MVP + FastAPI integration |
@@ -27,18 +27,19 @@ Chronological split at `2022-07-01`; test period `2022-07-01` → `2023-10-31`.
 | v0 — dummy (mean) | — | 196.2 | 231.6 | -0.002 |
 | v1 — linear regression | 3 weather | 38.8 | 66.6 | 0.917 |
 | v2 — LightGBM | 3 weather | 32.8 | 61.9 | 0.929 |
-| v3 — LightGBM + time | 6 features | **25.7** | **50.8** | **0.952** |
+| v3 — LightGBM + time | 6 features | 25.7 | 50.8 | 0.952 |
 | v4 — LightGBM + missing flags | 9 features | 25.7 | 51.0 | 0.951 |
+| v5 — tuned + inference imputation | 6 features | **25.0** | **48.9** | **0.955** |
 
-**v3 is the production model.** It is saved as `models/v3.pkl` with `models/v3_metadata.json`. v4 added missing-value flags but did not improve MAE; ambiguous missing irradiance is handled with trust labels instead of silent imputation.
+**v5 is the production model.** It keeps v3's six features and adds chronological hyperparameter tuning plus physics-aware irradiance imputation at inference. Training keeps conservative median fills; serving fills night gaps with `0`, interpolates short daylight gaps, then falls back to the training median for that month and hour. On daylight readings with missing irradiance, this cut MAE from 100.1 to 32.9 kW. The model is saved as `models/v5.pkl` with `models/v5_metadata.json`. v4's missing-value flags were not adopted because they did not improve accuracy.
 
 ## Model
 
-- **Algorithm:** LightGBM regressor (300 estimators, learning rate 0.05, `random_state=42`).
+- **Algorithm:** LightGBM regressor (500 estimators, learning rate 0.03, 31 leaves, subsample 0.8, `reg_lambda=5`, `random_state=42`), selected by chronological cross-validation.
 - **Features:** POA irradiance, ambient temperature, wind speed, hour, month, day of year.
 - **Target:** meter revenue-grade AC output.
-- **Artifact:** `models/v3.pkl` + versioned metadata (features, split, metrics, train/test ranges).
-- **Safety:** `predict()` refuses rows with missing POA by default; pass `reject_missing_poa=False` only after handling missing input upstream.
+- **Artifact:** `models/v5.pkl` + versioned metadata (features, params, split, metrics, train/test ranges, imputation strategy).
+- **Safety:** `predict()` refuses rows with missing POA by default; the pipeline imputes missing irradiance with the documented inference strategy before calling it.
 
 ## What it does
 
@@ -74,6 +75,13 @@ data/raw/pvdaq/2023-solar-data-prize/system-2107/
 └── 2107_irradiance_data.csv
 ```
 
+Train the production model (optional; `models/v5.pkl` is committed):
+
+```bash
+uv run python scripts/train_model.py          # tuned params
+uv run python scripts/train_model.py --tune   # run the CV search first
+```
+
 Run the pipeline notebook and launch the applications:
 
 ```bash
@@ -94,7 +102,7 @@ uv run python scripts/dev.py
 src/solarops/               # shared ML and domain package
 apps/api/solarops_api/      # FastAPI backend
 apps/dashboard/             # Streamlit frontend
-models/                     # v3.pkl + metadata
+models/                     # v5.pkl + metadata
 tests/                      # automated tests
 notebooks/                  # 01–07: exploration → model → reliability → save
 scripts/                    # data audit utilities
@@ -126,7 +134,7 @@ Example response:
 {
   "predicted_ac_power": 285.4,
   "unit": "kW",
-  "model_version": "v3"
+  "model_version": "v5"
 }
 ```
 
@@ -152,7 +160,9 @@ uv run pytest
 | `04_features_and_gbm` | Time features + v2/v3 LightGBM |
 | `05_worst_residuals` | Investigate v3's biggest misses |
 | `06_reliability_and_anomalies` | v4 missing flags + trust labels |
-| `07_save_model` | Save v3 artifact + prediction API |
+| `07_save_model` | Save model artifact + prediction API |
+
+The production v5 model and tuning search live in `scripts/train_model.py`.
 
 ## Data
 
@@ -160,7 +170,7 @@ The project uses **PVDAQ System 2107** from the 2023 Solar Data Prize. The data 
 
 ## Completed milestones
 
-- ML pipeline and v3 LightGBM model.
+- ML pipeline and tuned v5 LightGBM model.
 - FastAPI prediction backend.
 - Streamlit dashboard with API integration.
 - Backend and ML integration tests.
@@ -169,7 +179,7 @@ The project uses **PVDAQ System 2107** from the 2023 Solar Data Prize. The data 
 ## Roadmap / TODO
 
 - Testing and pre-commit hooks are intentionally deferred until the pipeline and model surface stabilise.
-- Future work: hyperparameter tuning, better handling of missing irradiance, CI, and deployment.
+- Future work: CI, deployment, and a scheduled data refresh.
 
 ## License
 

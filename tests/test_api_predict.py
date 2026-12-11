@@ -31,7 +31,7 @@ def test_predict_success():
         data = response.json()
         assert "predicted_ac_power" in data
         assert data["unit"] == "kW"
-        assert data["model_version"] == "v3"
+        assert data["model_version"] == "v5"
         assert data["predicted_ac_power"] > 0
 
 
