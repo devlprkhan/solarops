@@ -1,0 +1,42 @@
+{
+  "version": "v5",
+  "features": [
+    "poa_irradiance_o_149574",
+    "ambient_temperature_o_149575",
+    "wind_speed_o_149576",
+    "hour",
+    "month",
+    "dayofyear"
+  ],
+  "target": "meter_revenue_grade_ac_output_meter_149578",
+  "split_date": "2022-07-01",
+  "train_range": [
+    "2017-12-01 00:00:00",
+    "2022-06-30 23:45:00"
+  ],
+  "test_range": [
+    "2022-07-01 00:00:00",
+    "2023-10-31 23:45:00"
+  ],
+  "metrics": {
+    "MAE": 25.0265,
+    "RMSE": 48.9305,
+    "R2": 0.9553
+  },
+  "trained_at": "2026-12-11T16:14:27",
+  "data": "PVDAQ System 2107",
+  "params": {
+    "n_estimators": 500,
+    "learning_rate": 0.03,
+    "num_leaves": 31,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 5.0
+  },
+  "imputation": {
+    "irradiance": "night=0, short daytime gaps interpolated, then month/hour median",
+    "temperature": "training median",
+    "wind_speed": "training median"
+  }
+}

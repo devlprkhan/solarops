@@ -52,7 +52,7 @@ Tests:
 uv run pytest
 ```
 
-All tests must pass before opening a pull request. The model artifact `models/v3.pkl` is required for the full test suite.
+All tests must pass before opening a pull request. The model artifact `models/v5.pkl` is committed and required for the full test suite.
 
 ## Commit and push
 

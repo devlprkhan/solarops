@@ -74,7 +74,7 @@ The objective is not simply to train a model with good results. We want to under
 
 Over time, the model should become more reliable, reusable, and suitable for real-world predictions.
 
-**Delivered:** v3 LightGBM with time features (25.7 kW MAE, R² 0.952). A v4 experiment with missing-value flags was evaluated but not adopted because it did not improve accuracy.
+**Delivered:** tuned v5 LightGBM with time features (25.0 kW MAE, R² 0.955), selected by chronological cross-validation. Physics-aware irradiance imputation handles night gaps, short daytime gaps, and longer daytime gaps separately. A v4 experiment with missing-value flags was evaluated but not adopted because it did not improve accuracy.
 
 ### Stage 3 — Prediction and Performance Analysis ✅ Complete
 
@@ -90,9 +90,9 @@ Given new solar measurements, the system should be able to:
 
 The prediction and comparison process should work consistently without requiring someone to manually run a notebook.
 
-**Delivered:** `models/v3.pkl` with versioned metadata, `src/solarops/predict.py` for safe prediction, trust labels (`ok`, `anomaly`, `unreliable_input`), and a dashboard data bridge.
+**Delivered:** `models/v5.pkl` with versioned metadata, `src/solarops/predict.py` for safe prediction, trust labels (`ok`, `anomaly`, `unreliable_input`), and a dashboard data bridge.
 
-### Stage 4 — Production-Ready ML System 🚧 In Progress
+### Stage 4 — Production-Ready ML System ✅ Complete
 
 The project will gradually move beyond experimentation into a maintainable machine learning system.
 
@@ -110,9 +110,9 @@ This may include:
 
 The objective is to make the machine learning functionality usable outside the development environment.
 
-**Done so far:** model persistence/versioning and input validation. **Next:** automated tests, an API, monitoring, retraining, and deployment.
+**Delivered:** model persistence/versioning, input validation, automated tests, and a FastAPI backend. **Next:** monitoring, scheduled retraining, and deployment.
 
-### Stage 5 — SolarOps Application and User Experience 🚧 In Progress
+### Stage 5 — SolarOps Application and User Experience ✅ Complete
 
 Ultimately, SolarOps should provide a practical way to interact with solar performance intelligence.
 
@@ -187,7 +187,7 @@ SolarOps is being developed with a few important principles:
 
 ## 9. Backend and Model Serving
 
-SolarOps now includes a FastAPI backend in `apps/api/solarops_api/` that exposes the trained LightGBM v3 model through HTTP endpoints:
+SolarOps now includes a FastAPI backend in `apps/api/solarops_api/` that exposes the trained LightGBM v5 model through HTTP endpoints:
 
 - `GET /health`
 - `GET /model/info`

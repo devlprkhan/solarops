@@ -5,21 +5,18 @@ from __future__ import annotations
 import logging
 import math
 from contextlib import asynccontextmanager
-from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from solarops.artifacts import MODEL_PATH
 from solarops.predict import load_model
 
 from .routes import router
 
 logger = logging.getLogger("solarops_api")
 logging.basicConfig(level=logging.INFO)
-
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-MODEL_PATH = PROJECT_ROOT / "models" / "v3.pkl"
 
 
 @asynccontextmanager
@@ -41,7 +38,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="SolarOps API",
     description="Solar power prediction service for SolarOps.",
-    version="0.1.0",
+    version="0.5.0",
     lifespan=lifespan,
 )
 

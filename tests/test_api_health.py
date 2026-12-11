@@ -10,4 +10,4 @@ def test_health():
         data = response.json()
         assert data["status"] == "ok"
         assert data["model_loaded"] is True
-        assert data["model_version"] == "v3"
+        assert data["model_version"] == "v5"
